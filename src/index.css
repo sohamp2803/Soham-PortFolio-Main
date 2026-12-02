@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: font1;
+  src: url(./assets/fonts/Gilroy-Light.otf);
+}
+
+@font-face {
+  font-family: font2;
+  src: url(./assets/fonts/Aeonik-Regular.ttf);
+}
+
+@font-face {
+  font-family: font3;
+  src: url(./assets/fonts/mediasanssemicondensed-regular-TRIAL-BF63c75479c7708.otf);
+}
+
+@font-face {
+  font-family: font4;
+  src: url(./assets/fonts/DancingScript-VariableFont_wght.ttf);
+}
+
+@font-face {
+  font-family: font5;
+  src: url(./assets/fonts/AlanSans-VariableFont_wght.ttf);
+}
+
+@font-face {
+  font-family: font6;
+  src: url(./assets/fonts/Inter-VariableFont_opsz\,wght.ttf);
+}
+
+@font-face {
+  font-family: font7;
+  src: url(./assets/fonts/Assistant-Regular.ttf);
+}
+
+@font-face {
+  font-family: font8;
+  src: url(./assets/fonts/BrittanySignature.ttf);
+}
+
+@font-face {
+  font-family: font9;
+  src: url(./assets/fonts/GreatVibes-Regular.ttf);
+}
+
+@theme {
+  --font-gilroy: "font1", sans-serif;
+  --font-aeonik: "font2", sans-serif;
+  --font-mediasans: "font3", sans-serif;
+  --font-dancing: "font4", cursive;
+  --font-alan: "font5", sans-serif;
+  --font-inter: "font6", sans-serif;
+  --font-assistant: "font7", sans-serif;
+  --font-brittany: "font8", cursive;
+  --font-greatvibes: "font9", cursive;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    scroll-behavior: smooth;
+    user-select: none;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Marquee infinite scroll */
+@keyframes scrollText {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: scrollText 15s linear infinite;
+}
+
+/* Sparkle animations */
+@keyframes pulseSparkle {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes rotatePulse {
+  0% {
+    opacity: 0.3;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.4) rotate(180deg);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+.animate-sparkle-slow {
+  animation: pulseSparkle 3s infinite ease-in-out alternate;
+}
+
+.animate-sparkle-mid {
+  animation: pulseSparkle 2.2s infinite ease-in-out alternate;
+}
+
+.animate-sparkle-fast {
+  animation: pulseSparkle 1.8s infinite ease-in-out alternate;
+}
+
+.animate-sparkle-rotate {
+  animation: rotatePulse 5s infinite linear;
+}
+
+/* Text stroke helpers */
+.text-stroke-white-2 {
+  -webkit-text-stroke: 2px white;
+}
+
+.text-stroke-black-2 {
+  -webkit-text-stroke: 2px black;
+}
+
+/* Skill list custom bullet */
+.skill-list-item::before {
+  content: "•";
+  color: blue;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* Mobile menu item hover underline */
+.mobile-nav-item::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #fff;
+  transition: width 0.3s ease-in-out;
+}
+
+.mobile-nav-item:hover::after {
+  width: 100%;
+}
